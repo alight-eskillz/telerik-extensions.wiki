@@ -11,15 +11,15 @@ With minor tweaks (replace the MasterTableView reference; tweak the static varia
 
 # AJAX Setup
 In order to trigger an AJAX request on page changes (so group state can be saved/restored automatically), you must add an AjaxSetting with the RadGrid as the control and itself as an updated control like this:
-`    <telerik:RadAjaxManager runat="server" ID="RadAjaxManager1">`
-    	`<AjaxSettings>`
-    		`<telerik:AjaxSetting AjaxControlID="RadGrid1">`
-    			`<UpdatedControls>`
-    				`<telerik:AjaxUpdatedControl ControlID="RadGrid1" />`
-    			`</UpdatedControls>`
-    		`</telerik:AjaxSetting>`
-    	`</AjaxSettings>`
-    `</telerik:RadAjaxManager>`
+    &lt;telerik:RadAjaxManager runat=&quot;server&quot; ID=&quot;RadAjaxManager1&quot;&gt;
+    	&lt;AjaxSettings&gt;
+    		&lt;telerik:AjaxSetting AjaxControlID=&quot;RadGrid1&quot;&gt;
+    			&lt;UpdatedControls&gt;
+    				&lt;telerik:AjaxUpdatedControl ControlID=&quot;RadGrid1&quot; /&gt;
+    			&lt;/UpdatedControls&gt;
+    		&lt;/telerik:AjaxSetting&gt;
+    	&lt;/AjaxSettings&gt;
+    &lt;/telerik:RadAjaxManager&gt;
 
 That requirement does not apply when using client-side data.
 
