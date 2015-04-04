@@ -1,5 +1,5 @@
 # Core Functionality
-Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data changes because the group name is tracked without depending on row indices or other constantly-changing data.
+Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data.
 
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state, or specify options during initialization to set up event handlers automatically.
@@ -9,25 +9,32 @@ Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the
 
 # Extension Options
 
-## groupByExpressionAggregates_AutoStrip
-* Default = false
+## gridClientID: string (Required)
+* Simply specify the client ID of your RadGrid, which you can get on an ASPX/ASCX control markup using something like this: "<%= gridName.ClientID %>"
+
+## groupByExpressionAggregates_AutoStrip: boolean = false
 * If you use group aggregates, which appends content after the group name and value, you can set this option to True to automatically strip that content from your group name.
 
-### groupByExpressionAggregates_SecondDisplayName
-* Must set groupByExpressionAggregates_AutoStrip to true.
+### groupByExpressionAggregates_SecondDisplayName: string = null
+* Must set groupByExpressionAggregates_AutoStrip to true to use this option.
 * If you use a standardized expression in the GroupByExpression for all columns (second column summary is always the same for all groupable columns), then enter the second column's display name so the group preservation will work even if the secondary summary data changes.
 * If you examine the code, you will see that minor adjustments could allow checking multiple second-column values (e.g. pass column names as Array<string>).
 
-## clientDataSource_AddEventHandlers
-* Default = False
+## clientDataSource_AddEventHandlers: boolean = false
 * Automatically save group state when using a Client Data Source.
 * Refinement suggestion: only save/restore for specific grid actions.
 
-## ajaxRefresh_AddEventHandlers
-* Default = False
+## ajaxRefresh_AddEventHandlers: boolean = false
 * Automatically save group state when using AJAX.
 * Refinement suggestion: only save/restore if a specific grid is refreshed.
 
-## masterTableView_GroupsExpandedDefault
-* Specify for a performance boost with larger grids.  Instructs the extension to track only groups where the default state has changed.
-* Do not specify this option if you manipulate group expand/collapse state manually.
+## saveGridScrollPosition: boolean = false
+* Automatically maintain scroll position when grid.ClientSettings.Scrolling.AllowScroll = true
+* Note: Telerik's ClientSettings.Scrolling.SaveScrollPosition does not work in advanced scenarios (such as dynamic grid height).
+
+## gridContainerSelector: string = null
+* Must set saveGridScrollPosition = true to enable this option.
+* Allows you to specify the grid container JQuery selector.  Specify only if grid.ClientSettings.Scrolling.AllowScroll = false.
+
+# Known Issues:
+* When data changes above the scroll position (e.g. rows/groups added/removed), the grid rows jump and may confuse the user.  One possible way to fix that would be to restore the scroll position according to the group that's at the top of the grid element when saving the group state.
