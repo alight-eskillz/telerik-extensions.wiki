@@ -1,6 +1,14 @@
 # Core Functionality
 Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data/intersections.
 
+# Dependencies
+* JQuery
+* Telerik.Web.UI.dll (if you're not already using Telerik controls, you can download a free trial, install, and then "convert" the project to a Telerik Web Application.
+* Supports all modern browsers, plus IE 9 or above (unless you [add code](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) to support Array.indexOf).
+
+# Kendo UI Grid?
+* With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
+
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
 
