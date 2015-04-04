@@ -9,6 +9,20 @@ Simple initialization to get group expand/collapse state preservation entirely o
 # Kendo UI Grid?
 With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
 
+# AJAX Setup
+In order to trigger an AJAX request on page changes (so group state can be saved/restored automatically), you must add an AjaxSetting with the RadGrid as the control and itself as an updated control like this:
+    <telerik:RadAjaxManager runat="server" ID="RadAjaxManager1">
+    	<AjaxSettings>
+    		<telerik:AjaxSetting AjaxControlID="RadGrid1">
+    			<UpdatedControls>
+    				<telerik:AjaxUpdatedControl ControlID="RadGrid1" />
+    			</UpdatedControls>
+    		</telerik:AjaxSetting>
+    	</AjaxSettings>
+    </telerik:RadAjaxManager>
+
+That requirement does not apply when using client-side data.
+
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
 
