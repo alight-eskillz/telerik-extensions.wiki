@@ -7,7 +7,9 @@ Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the
 # Use (Save/Restore Group State)
 * Call SaveGrouping method on AJAX Request Start/before Client Data Source refresh.
 * Call RestoreGrouping method on AJAX Response End or after Client Data Source refresh.
-* To minimize memory use, you can call the ResetGrouping method at appropriate times (when data is completely changed, when the top-level group changes, etc.).
+* To minimize memory use, you can call the ResetGrouping method at appropriate times (e.g. when group structure changes).
+
+        Note that the extension will automatically track top-level group column changes.  When the top-level group column changes, ResetGrouping method is called to prevent excessive memory consumption in case groups are rearranged frequently.  Otherwise, group states are maintained in arrays indefinitely.
 
 Alternatively, you can set options during initialization that will automatically add the appropriate handlers (either AJAX or client data options are available).
 
