@@ -1,11 +1,15 @@
 # Core Functionality
-Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data.
+Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data/intersections.
 
 # Initialization
-Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state, or specify options during initialization to set up event handlers automatically.
+Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
 
+# Use (Save/Restore Group State)
 * Call SaveGrouping method on AJAX Request Start/before Client Data Source refresh.
 * Call RestoreGrouping method on AJAX Response End or after Client Data Source refresh.
+* To minimize memory use, you can call the ResetGrouping method at appropriate times (when data is completely changed, when the top-level group changes, etc.).
+
+Alternatively, you can set options during initialization that will automatically add the appropriate handlers (either AJAX or client data options are available).
 
 # Extension Options
 
