@@ -7,7 +7,7 @@ Simple initialization to get group expand/collapse state preservation entirely o
 * Supports all modern browsers, plus IE 9 or above (unless you [add code](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) to support Array.indexOf).
 
 # Kendo UI Grid?
-* With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
+With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
 
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
@@ -51,4 +51,4 @@ Alternatively, you can set options during initialization that will automatically
 * Allows you to specify the grid container JQuery selector.  Specify only if grid.ClientSettings.Scrolling.AllowScroll = false.
 
 # Known Issues:
-* When data changes above the scroll position (e.g. rows/groups added/removed), the grid rows jump and may confuse the user.  One possible way to fix that would be to restore the scroll position according to the group that's at the top of the grid element when saving the group state.
+* When data changes above the scroll position (e.g. rows/groups added/removed), the grid rows jump and may confuse the user.  One possible way to fix that would be to restore the scroll position according to the group that's at the top of the grid element when saving the group state.  It would probably be best to correlate the scroll position with each page number.
