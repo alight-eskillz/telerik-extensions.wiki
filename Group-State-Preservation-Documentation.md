@@ -9,7 +9,7 @@ Simple initialization to get group expand/collapse state preservation entirely o
 # Kendo UI Grid?
 With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
 
-# AJAX Setup
+# AJAX Setup (track page changes)
 In order to trigger an AJAX request on page changes (so group state can be saved/restored automatically), you must add an AjaxSetting with the RadGrid as the control and itself as an updated control like this:
 
     <telerik:RadAjaxManager runat="server" ID="RadAjaxManager1">
@@ -23,6 +23,9 @@ In order to trigger an AJAX request on page changes (so group state can be saved
     </telerik:RadAjaxManager>
 
 That requirement does not apply when using client-side data.
+
+# Performance
+For paged grids, the performance impact is minimal.  Larger non-paged grids (over 500 visible rows) might see some additional delay over the regular large grid grouping delays, but that hasn't been tested.
 
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
@@ -41,6 +44,19 @@ Alternatively, you can set options during initialization that will automatically
 ## gridClientID: string (Required)
 * Simply specify the client ID of your RadGrid, which you can get on an ASPX/ASCX control markup using something like this: "<%= gridName.ClientID %>"
 
+## public RefreshMode: RefreshModes = null (Required)
+* Specifies how the grid is refreshed (client data source, AJAX, etc.).
+
+### Current RefreshMode Options
+
+    ClApps_Common.Extenders.TelerikCustom.RadGrid.GroupStatePreservation.RefreshModes.ClientDataSource
+
+Automatically save group state when using a Client Data Source.
+
+    ClApps_Common.Extenders.TelerikCustom.RadGrid.GroupStatePreservation.RefreshModes.AJAX
+
+Automatically save group state when using AJAX.
+
 ## groupByExpressionAggregates_AutoStrip: boolean = false
 * If you use group aggregates, which appends content after the group name and value, you can set this option to True to automatically strip that content from your group name.
 
@@ -48,14 +64,6 @@ Alternatively, you can set options during initialization that will automatically
 * Must set groupByExpressionAggregates_AutoStrip to true to use this option.
 * If you use a standardized expression in the GroupByExpression for all columns (second column summary is always the same for all groupable columns), then enter the second column's display name so the group preservation will work even if the secondary summary data changes.
 * If you examine the code, you will see that minor adjustments could allow checking multiple second-column values (e.g. pass column names as Array<string>).
-
-## clientDataSource_AddEventHandlers: boolean = false
-* Automatically save group state when using a Client Data Source.
-* Refinement suggestion: only save/restore for specific grid actions.
-
-## ajaxRefresh_AddEventHandlers: boolean = false
-* Automatically save group state when using AJAX.
-* Refinement suggestion: only save/restore if a specific grid is refreshed.
 
 ## saveGridScrollPosition: boolean = false
 * Automatically maintain scroll position when grid.ClientSettings.Scrolling.AllowScroll = true
