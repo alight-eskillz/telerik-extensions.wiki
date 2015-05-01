@@ -1,6 +1,9 @@
 # Core Functionality
 Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data/intersections.
 
+# Important Notes
+* RenderMode: This extension is designed to work with RenderMode="Lightweight".  If you want it to work with RenderMode="Classic", set the static Core.groupHeaderCellToggleElementName = "INPUT".
+
 # Dependencies
 * JQuery
 * Telerik.Web.UI.dll (if you're not already using Telerik controls, you can download a free trial, install, and then "convert" the project to a Telerik Web Application.
