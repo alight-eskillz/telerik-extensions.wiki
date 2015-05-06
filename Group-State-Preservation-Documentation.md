@@ -28,7 +28,7 @@ In order to trigger an AJAX request on page changes (so group state can be saved
 That requirement does not apply when using client-side data.
 
 # Performance
-For paged grids, the performance impact is minimal.  Larger non-paged grids (thousands of visible rows and nested groups) might see some additional delay over the regular large grid grouping delays, but that hasn't been tested.  It seems like the majority of the processing with larger grids is after the group expand/collapse button click event (and thus is a problem with the Telerik code, not the extension).  Such large grids should be rare, though, as it's generally inefficient and not very useful to show so many rows at once.
+For paged grids, the performance impact is virtually zero.  Larger non-paged grids (over 100 groups at all levels on a single page) will result in a noticeable delay, so you may want to test that with your use case.  Such large grids should be rare, though, as it's generally inefficient and not very useful to show many rows on a single page.  Also, since this algorithm maintains group state across page changes, paging is highly recommended.
 
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
