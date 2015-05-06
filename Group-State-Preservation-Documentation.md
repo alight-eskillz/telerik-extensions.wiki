@@ -28,7 +28,7 @@ In order to trigger an AJAX request on page changes (so group state can be saved
 That requirement does not apply when using client-side data.
 
 # Performance
-For paged grids, the performance impact is virtually zero.  Larger non-paged grids (over 100 groups at all levels on a single page) will result in a noticeable delay, so you may want to test that with your use case.  Such large grids should be rare, though, as it's generally inefficient and not very useful to show many rows on a single page.  Also, since this algorithm maintains group state across page changes, paging is highly recommended.
+This has been tested with over 500 groups on a single page, and the UX was not impacted thanks to the use of setTimeout(..., 0) and a simple processing cancellation feature to ensure that processing does execute serially if a user quickly toggles a group twice.  For paged grids, the performance impact is virtually zero.  Larger non-paged grids (hundreds of groups at all levels on a single page) will result in a noticeable delay, so you may want to test that with your use case.  Such large grids should be rare, though, as it's generally inefficient and not very useful to show many rows on a single page.  Also, since this algorithm maintains group state across page changes, paging is highly recommended.
 
 # Initialization
 Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
