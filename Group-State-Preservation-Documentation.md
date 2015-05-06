@@ -28,7 +28,7 @@ In order to trigger an AJAX request on page changes (so group state can be saved
 That requirement does not apply when using client-side data.
 
 # Performance
-This has been tested with over 500 groups (1000 records) on a single page, and the UX was not impacted thanks to the use of setTimeout(..., 0) and a simple processing cancellation feature to ensure that processing does execute serially if a user quickly toggles a group twice (e.g. when they accidentally expand or collapse).
+This has been tested with over 500 groups (1000 records) on a single page, and the UX was not impacted thanks to the use of setTimeout(..., 0).
 
 For paged grids, the performance impact should be zero.  Larger non-paged grids (well over 500 groups in a single page) will result in a noticeable delay, so you may want to test if that applies to your use cases.  Such large grids should be rare, though, as it's generally inefficient and not very useful to show many rows on a single page.  Also, since this algorithm maintains group state across page changes, paging is improved with this extension.
 
