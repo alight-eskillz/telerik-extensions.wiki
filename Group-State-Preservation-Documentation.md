@@ -12,23 +12,8 @@ Simple initialization to get group expand/collapse state preservation entirely o
 # Kendo UI Grid?
 With minor tweaks (replace the MasterTableView reference; tweak the static variable class, selector, and element names), the extension should work very well with the Kendo UI Grid, which uses an HTML structure that's similar to the Telerik RadGrid.  Because this is written in TypeScript, it would be best to move the core functionality to a separate class, and then inherit that class from grid type-specific classes (one for ASP.Net AJAX and one for Kendo UI)--that's coming soon...
 
-# AJAX Setup (track page changes)
-In order to trigger an AJAX request on page changes (so group state can be saved/restored automatically), you must add an AjaxSetting with the RadGrid as the control and itself as an updated control like this:
-
-    <telerik:RadAjaxManager runat="server" ID="RadAjaxManager1">
-    	<AjaxSettings>
-    		<telerik:AjaxSetting AjaxControlID="RadGrid1">
-    			<UpdatedControls>
-    				<telerik:AjaxUpdatedControl ControlID="RadGrid1" />
-    			</UpdatedControls>
-    		</telerik:AjaxSetting>
-    	</AjaxSettings>
-    </telerik:RadAjaxManager>
-
-That requirement does not apply when using client-side data.
-
 # Performance
-This has been tested with over 500 groups (1000 records) on a single page, and the UX was not impacted thanks to the use of setTimeout(..., 0).
+This has been tested with over 500 groups (1000 records) on a single page, and the UX was not impacted thanks to the an asynchronous SaveGroupingAsync() processing method that runs whenever grouping changes are made, and a backup FinishSaveGrouping method in case the grid data is about to change before the Async method has finished.
 
 For paged grids, the performance impact should be zero.  Larger non-paged grids (well over 500 groups in a single page) will result in a noticeable delay, so you may want to test if that applies to your use cases.  Such large grids should be rare, though, as it's generally inefficient and not very useful to show many rows on a single page.  Also, since this algorithm maintains group state across page changes, paging is improved with this extension.
 
@@ -44,7 +29,7 @@ Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the
 
 Alternatively, you can set options during initialization that will automatically add the appropriate handlers (either AJAX or client data options are available).
 
-# Extension Options
+# Extension Options - **ASP.Net Grid**
 
 ## gridClientID: string (Required)
 * Simply specify the client ID of your RadGrid, which you can get on an ASPX/ASCX control markup using something like this: "<%= gridName.ClientID %>"
@@ -72,7 +57,7 @@ Automatically save group state when using AJAX.
 
 ## saveGridScrollPosition: boolean = false
 * Automatically maintain scroll position when grid.ClientSettings.Scrolling.AllowScroll = true
-* Note: Telerik's ClientSettings.Scrolling.SaveScrollPosition does not work in advanced scenarios (such as dynamic grid height).
+* Note: Telerik's built-in ClientSettings.Scrolling.SaveScrollPosition feature does not work in advanced scenarios (such as dynamic grid height).
 
 ## gridContainerSelector: string = null
 * Must set saveGridScrollPosition = true to enable this option.
