@@ -1,11 +1,11 @@
 # Important Notes
-* Please be sure to review the Group State Preservation (Common) page.
+* Please be sure to review the [Group State Preservation (Common)](https://github.com/alight-eskillz/telerik-extensions/wiki/Group-State-Preservation-(Common)).
 
 # Additional Dependencies
 * Telerik Kendo UI Professional
 
 # Initialization
-Just set groupable: true, and then pass a grid's div element ID to the constructor.  See the Group State Preservation (Common) page for more initialization details.
+Just set groupable: true, and then pass a grid's div element ID to the constructor.  You can then allow the extension to automatically save the state, or you can disable the default event handlers (by setting Options.addEventHandlers = false) and manually call methods to save/restore group state.  See the grid-specific extension code to see what events are currently monitored and get ideas of how to integrate the extension into your grid if the default handlers are not suitable.  See the Group State Preservation (Common) page for more initialization details.
 
 # Extension Options
 
