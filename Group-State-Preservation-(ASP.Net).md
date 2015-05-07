@@ -1,5 +1,5 @@
 # Important Notes
-* Please be sure to review the Group State Preservation (Common) page.
+* Please be sure to review [Group State Preservation (Common)](https://github.com/alight-eskillz/telerik-extensions/wiki/Group-State-Preservation-(Common)).
 * RenderMode: This extension is designed to work with RenderMode="Lightweight".  If you want it to work with RenderMode="Classic", set the static Core.groupHeaderCellToggleElementName = "INPUT".  Telerik is preparing to stop supporting the Classic render mode, so it should not be used except for legacy projects that will not be updated.
 
 # Additional Dependencies
