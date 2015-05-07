@@ -1,5 +1,5 @@
 # Important Notes
-* Please be sure to review the [Group State Preservation (Common)](https://github.com/alight-eskillz/telerik-extensions/wiki/Group-State-Preservation-(Common)).
+* Please be sure to review [Group State Preservation (Common)](https://github.com/alight-eskillz/telerik-extensions/wiki/Group-State-Preservation-(Common)).
 
 # Additional Dependencies
 * Telerik Kendo UI Professional
