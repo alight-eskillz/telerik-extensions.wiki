@@ -1,6 +1,15 @@
 # Core Functionality
 Simple initialization to get group expand/collapse state preservation entirely on the client.  Works regardless of the grid refresh method, and groups are properly preserved even as the grid data or page number changes because the group name is tracked without depending on row indices or other constantly-changing data/intersections.
 
+# Benefits
+This extension makes significant improvements to [Telerik's group state preservation example](http://docs.telerik.com/kendo-ui/web/grid/how-to/persist-grouped-grid-collapsed-details-state) and enhances RadGrid, for which robust solutions are not currently available from Telerik nor the community:
+
+* Written in TypeScript to reduce implementation and coding errors.
+* Asynchronous group state saving to ensure the UX is not negatively impacted.
+* Automatically tracks both Expanded and Collapsed state (in case your grid is collapsed by default) and clears saved grouped data when appropriate to reduce memory usage.
+* Saves state of all groups when state changes are detected, thereby covering scenarios where multiple groups might be expanded/collapsed after a single click event (e.g. expand/collapse parents and/or children simultaneously).
+* Core functionality that works with both Kendo UI Grid and ASP.Net Grid, thus reducing ongoing maintenance for those who use both control sets.
+
 # Dependencies
 * JQuery
 * Supports all modern browsers, plus IE 9 or above (unless you [add code](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf) to support Array.indexOf, which will enable support for all browsers).
