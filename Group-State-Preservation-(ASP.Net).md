@@ -21,7 +21,7 @@ In order to trigger an AJAX request on page changes (so group state can be saved
 That requirement does not apply when using client-side data.
 
 # Initialization
-Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then manually call methods to save/restore group state.
+Just set RadGrid.GroupLoadMode = Client, and then pass a grid's Client ID to the constructor.  You can then allow the extension to automatically save the state, or you can disable the default event handlers (by setting Options.addEventHandlers = false) and manually call methods to save/restore group state.  See the grid-specific extension code to see what events are currently monitored and get ideas of how to integrate the extension into your grid if the default handlers are not suitable.  See the Group State Preservation (Common) page for more initialization details.
 
 # Extension Options
 
