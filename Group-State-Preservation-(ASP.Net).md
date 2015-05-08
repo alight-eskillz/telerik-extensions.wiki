@@ -4,6 +4,8 @@
 
 # Additional Dependencies
 * Telerik.Web.UI.dll (if you're not already using Telerik controls, you can download a free trial, install, and then "convert" the project to a Telerik Web Application).
+* NuGet, Optional: TypeLite (not necessary, but very useful for generating TypeScript declarations from POCOs).
+* NuGet, Optional: JSON.Net (again, not necessary, but makes it easier to send JSON to browser along with markup).
 
 # AJAX Setup (track page changes)
 In order to trigger an AJAX request on page changes (so group state can be saved/restored automatically within the extension), you must add an AjaxSetting with the RadGrid as the control and itself as an updated control like this:
