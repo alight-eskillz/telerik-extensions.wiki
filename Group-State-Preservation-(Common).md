@@ -6,6 +6,7 @@ This extension makes significant improvements to [Telerik's group state preserva
 
 * Written in TypeScript to reduce implementation and coding errors.
 * Asynchronous group state saving to ensure the UX is not negatively impacted.
+* Maintains state even when sub-groups have identical names/values across multiple parent groups (tracks the full path to the group, not just the group name by itself).
 * Automatically tracks both Expanded and Collapsed state (in case your grid is collapsed by default) and clears saved grouped data when appropriate to reduce memory usage.
 * Saves state of all groups when state changes are detected, thereby covering scenarios where multiple groups might be expanded/collapsed after a single click event (e.g. expand/collapse parents and/or children simultaneously).
 * Core functionality that works with both Kendo UI Grid and ASP.Net Grid, thus reducing ongoing maintenance for those who use both control sets.
