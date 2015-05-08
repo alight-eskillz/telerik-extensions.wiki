@@ -12,7 +12,7 @@ This extension makes significant improvements to [Telerik's group state preserva
 * Includes ToggleAllGroups method.
 * Asynchronous group state saving to ensure the UX is not negatively impacted.
 * Core functionality that works with both Kendo UI Grid and ASP.Net Grid, thus reducing ongoing maintenance for those who use both control sets.
-* Grid position is saved and associated with specific page numbers.
+* Grid position is saved and associated with specific page numbers, scroll position is adjusted automatically and intuitively, and scrolling is animated.
 
 # Dependencies
 * JQuery
