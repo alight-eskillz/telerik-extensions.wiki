@@ -12,6 +12,9 @@ Just set groupable: true, and then pass a grid's div element ID to the construct
 ## gridClientID: string (Required)
 * Simply specify the client ID of your Kendo Grid, which is simply the div element ID to which you attach the Kendo Grid (e.g. pass "grid" to the extension if you initialize the div as a Kendo Grid using $("#grid").kendoGrid(...);).
 
+## addEventHandlers: boolean = true
+* Set to false if you will manually execute the save/restore events.
+
 ## saveGridScrollPosition: boolean = false
 * Automatically maintain scroll position when grid.ClientSettings.Scrolling.AllowScroll = true
 * Note: Telerik's built-in ClientSettings.Scrolling.SaveScrollPosition feature does not work in advanced scenarios (such as dynamic grid height), so this is a great alternative.
@@ -20,7 +23,7 @@ Just set groupable: true, and then pass a grid's div element ID to the construct
 * Must set saveGridScrollPosition = true to enable this option.
 * Allows you to specify the grid container JQuery selector.
 
-? TODO: Determine whether the grid's built-in scrolling can be disabled.  If not, this sub-option can be removed.
+## defaultGroupState__Obf: eSkillz.Extenders.TelerikCustom.GridCommon.GroupStatePreservation.GroupToggleActions = GroupToggleActions.None
+* Specify if you want the grid to have a default group expand/collapse state.  By default, the Kendo Grid's groups are in the expanded state.  Set this option to eSkillz.Extenders.TelerikCustom.GridCommon.GroupStatePreservation.GroupToggleActions.Collapse if you want the opposite.
 
-# Known Issues
-* Kendo Grid cannot currently automatically utilize the SaveGroupingAsync method because the grid does not have built-in event subscription options for group expand/collapse events.  I've contacted Telerik to request that they make such event handlers available in the future.  Until then, adding custom event handlers (add click handlers to the expand/ collapse buttons on init and on grid data bound, remove handlers on data binding to prevent memory leak) might be the only option.  It would be very easy to add those events by getting all toggle elements via _commonGroupingState._get_$groupToggleElementsAll (would need to make that method public; probably make both Toggle and Text element retrieval functions public).  You can also call the SaveGroupingAsync method manually if you have appropriate event handlers in place.
+? TODO: Determine whether the grid's built-in scrolling can be disabled.  If not, this sub-option can be removed.
